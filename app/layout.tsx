@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Gowun_Batang, Gowun_Dodum, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, DM_Mono, Gowun_Batang, Gowun_Dodum, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -13,6 +13,13 @@ const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
   subsets: ["latin"],
   axes: ["opsz"],
+});
+
+// Small uppercase tile labels (NOTE, GIFT).
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: "500",
 });
 
 // Korean-capable fonts. Google serves Hangul in unicode-range slices,
@@ -44,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${playfair.variable} ${bodoni.variable} ${gowunBatang.variable} ${gowunDodum.variable} h-full antialiased`}
+      className={`${playfair.variable} ${bodoni.variable} ${dmMono.variable} ${gowunBatang.variable} ${gowunDodum.variable} h-full antialiased`}
     >
       <body className="page-grain min-h-full">{children}</body>
     </html>

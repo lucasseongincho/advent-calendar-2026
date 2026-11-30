@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import DatePreview from "@/components/DatePreview";
-import DoorCard, { type DoorStatus } from "@/components/DoorCard";
+import DoorCard, { type DoorSize, type DoorStatus } from "@/components/DoorCard";
 import GiftModal from "@/components/GiftModal";
 import Toast, { type ToastMessage } from "@/components/Toast";
 import { STORAGE_KEYS, TEST_MODE, TOTAL_DAYS } from "@/lib/config";
@@ -13,6 +13,14 @@ import { isNumberArray, useLocalStorage } from "@/lib/storage";
 
 const DAYS = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
 const NO_DAYS: number[] = [];
+
+// Bento layout on a 4-column grid: day 1 and day 25 are large 2x2 tiles,
+// day 24 is a wide 2x1 tile under 22-23. Every other day is a single tile.
+const LAYOUT: Record<number, { cell: string; size: DoorSize }> = {
+  1: { cell: "col-span-2 row-span-2", size: "large" },
+  24: { cell: "col-span-2 col-start-1 row-start-8", size: "wide" },
+  25: { cell: "col-span-2 row-span-2 col-start-3 row-start-7", size: "large" },
+};
 
 // "Today" as a local-date string. `null` on the server, so nothing date-dependent
 // is baked into the HTML; re-checked every 30s and on tab focus to catch midnight.
@@ -83,25 +91,29 @@ export default function CalendarGrid() {
 
   return (
     <>
-      <ol className="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
-        {DAYS.map((day) => {
-          const gift = getGift(day);
-          if (!gift) return null;
-          return (
-            <li key={day}>
-              <DoorCard
-                day={day}
-                giftType={gift.type}
-                status={statusFor(day)}
-                isToday={today !== null && today.month === 11 && today.date === day}
-                windowPhoto={gift.windowPhoto}
-                onOpen={handleOpen}
-                onLocked={handleLocked}
-              />
-            </li>
-          );
-        })}
-      </ol>
+      <div className="bento-wrap mx-auto w-full max-w-2xl">
+        <ol className="bento">
+          {DAYS.map((day) => {
+            const gift = getGift(day);
+            if (!gift) return null;
+            const layout = LAYOUT[day];
+            return (
+              <li key={day} className={layout?.cell}>
+                <DoorCard
+                  day={day}
+                  size={layout?.size ?? "single"}
+                  giftType={gift.type}
+                  status={statusFor(day)}
+                  isToday={today !== null && today.month === 11 && today.date === day}
+                  windowPhoto={gift.windowPhoto}
+                  onOpen={handleOpen}
+                  onLocked={handleLocked}
+                />
+              </li>
+            );
+          })}
+        </ol>
+      </div>
 
       {activeDay !== null && activeGift && (
         <GiftModal
