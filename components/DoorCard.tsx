@@ -4,12 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Heart, Lock, Music } from "lucide-react";
 import type { Gift, GiftType } from "@/lib/gifts";
+import { FINALE } from "@/lib/finale";
 
 /** `pending` = date not known yet (server render / hydration, TEST_MODE off). */
 export type DoorStatus = "pending" | "locked" | "unlocked" | "opened";
 
 /** Tile size in the bento grid: 1x1, 2x1 or 2x2. */
 export type DoorSize = "single" | "wide" | "large";
+
+/** Finale: this tile shows the piece of the photo at its grid position. */
+export type PuzzlePiece = { col: number; row: number; animate: boolean; delayMs: number };
+
+const PHOTO_RATIO = FINALE.photo.height / FINALE.photo.width;
 
 const SWING_MS = 1100; // matches the door-swing animation in globals.css
 const REVEAL_PAUSE_MS = 600; // let the revealed gift be seen before the popup opens
@@ -34,6 +40,8 @@ type Props = {
   status: DoorStatus;
   isToday: boolean;
   couponUsed: boolean;
+  /** Set during and after the finale: show this tile's slice of the photo. */
+  puzzle?: PuzzlePiece;
   /** Called when the door has finished swinging open for the first time. */
   onReveal: (day: number) => void;
   /** Called to show a gift's details: after the first reveal, and when an opened tile is tapped. */
@@ -41,7 +49,7 @@ type Props = {
   onLocked: (day: number) => void;
 };
 
-export default function DoorCard({ day, size, gift, status, isToday, couponUsed, onReveal, onOpen, onLocked }: Props) {
+export default function DoorCard({ day, size, gift, status, isToday, couponUsed, puzzle, onReveal, onOpen, onLocked }: Props) {
   const [swinging, setSwinging] = useState(false);
   const [justRevealed, setJustRevealed] = useState(false);
   const [shaking, setShaking] = useState(false);
@@ -109,8 +117,23 @@ export default function DoorCard({ day, size, gift, status, isToday, couponUsed,
         }`}
       >
         {/* Behind the door: the gift itself once opening starts, a warm dark scene before that */}
-        <span className={`absolute inset-0 overflow-hidden ${radius}`}>
-          {opened || swinging ? (
+        <span className={`absolute inset-0 ${puzzle && opened ? "" : "overflow-hidden"} ${radius}`}>
+          {opened && puzzle ? (
+            <span
+              data-animate={puzzle.animate}
+              data-flipped={!puzzle.animate}
+              style={{ "--flip-delay": `${puzzle.delayMs}ms` } as React.CSSProperties}
+              className={`flip-card absolute inset-0 ${radius}`}
+            >
+              <span className={`flip-face absolute inset-0 overflow-hidden ${radius}`}>
+                <GiftFace gift={gift} large={large} couponUsed={couponUsed} />
+              </span>
+              <span
+                className={`flip-face flip-back absolute inset-0 overflow-hidden bg-pine-deep bg-no-repeat ${radius}`}
+                style={photoSlice(puzzle)}
+              />
+            </span>
+          ) : opened || swinging ? (
             <span
               onAnimationEnd={(event) => {
                 event.stopPropagation();
@@ -179,6 +202,21 @@ export default function DoorCard({ day, size, gift, status, isToday, couponUsed,
       </span>
     </button>
   );
+}
+
+/**
+ * The background that shows this tile's piece of the finale photo. The photo is
+ * sized to cover the whole grid (full width, cropped top/bottom around
+ * FINALE.focusY) and shifted by the tile's column/row, using the grid's own
+ * measurements from globals.css (.bento).
+ */
+function photoSlice({ col, row }: PuzzlePiece): React.CSSProperties {
+  const photoHeight = `(100cqw * ${PHOTO_RATIO})`;
+  return {
+    backgroundImage: `url(${FINALE.photo.src})`,
+    backgroundSize: `100cqw calc(${photoHeight})`,
+    backgroundPosition: `calc(${col} * -1 * (var(--cell-w) + var(--gap))) calc(${row} * -1 * (var(--cell-h) + var(--gap)) - (${photoHeight} - var(--grid-h)) * ${FINALE.focusY})`,
+  };
 }
 
 /** What an opened tile shows: the coupon, the photo, or a letter-paper note. */

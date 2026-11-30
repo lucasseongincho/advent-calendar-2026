@@ -13,7 +13,7 @@ export default function Photo({ gift }: { gift: PhotoGift }) {
           className="object-cover"
         />
       </div>
-      <figcaption className="mt-3 text-center font-serif text-sm leading-relaxed text-ink/80">{gift.caption}</figcaption>
+      <figcaption className="mt-3 whitespace-pre-line text-center font-serif text-sm leading-relaxed text-ink/80">{gift.caption}</figcaption>
     </figure>
   );
 }

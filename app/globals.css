@@ -118,16 +118,62 @@ body {
 .bento-wrap {
   container-type: inline-size;
 }
+/* --cell-w, --cell-h and --grid-h are set inline on the grid (CalendarGrid),
+   because the CSS build drops custom properties that only inline styles use. */
 .bento {
   --gap: 0.5rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
-  grid-auto-rows: calc((100cqw - 3 * var(--gap)) / 4 / 1.55);
+  grid-auto-rows: var(--cell-h);
 }
 @media (min-width: 640px) {
   .bento {
     --gap: 0.75rem;
+  }
+}
+
+/* ── Finale ──────────────────────────────────────────────────────────────── */
+
+/* Each tile turns over to show its piece of the finale photo. */
+.flip-card {
+  transform-style: preserve-3d;
+}
+.flip-card > .flip-face {
+  backface-visibility: hidden;
+}
+.flip-card > .flip-back {
+  transform: rotateY(180deg);
+}
+.flip-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.flip-card[data-animate="true"] {
+  animation: tile-flip 0.9s cubic-bezier(0.45, 0.05, 0.25, 1) var(--flip-delay, 0ms) both;
+}
+
+@keyframes tile-flip {
+  from { transform: perspective(700px) rotateY(0deg); }
+  50% { transform: perspective(700px) rotateY(90deg); }
+  to { transform: perspective(700px) rotateY(180deg); }
+}
+
+/* The message rising over the finished photo, then settling away. */
+.finale-message {
+  animation: finale-message 4.2s ease-in-out var(--message-delay, 0ms) both;
+}
+
+@keyframes finale-message {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  18% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-6px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card[data-animate="true"],
+  .finale-message {
+    animation: none;
   }
 }
 
