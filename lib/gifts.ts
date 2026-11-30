@@ -15,9 +15,9 @@
 // Any gift may also include an optional `link: { url, label }` button
 // (http/https URLs only).
 //
-// Window photo: once a door is opened it stays open as a little window. Add
-// `windowPhoto: "/windows/5.jpg"` to a day to show that photo in its window
-// (put the file in public/windows/). Without one, a warm default scene is shown.
+// Once a door is opened, its tile shows the gift itself: a coupon shows its
+// title on a red ticket, a photo fills the tile, a letter shows letter paper.
+// To make a photo day, use type "photo" and put the file in public/gifts/.
 //
 // All text is rendered as plain text — HTML in these strings is never executed.
 // TypeScript will flag a missing field or a typo in `type` at build time.
@@ -25,7 +25,7 @@
 
 export type GiftLink = { url: string; label: string };
 
-type GiftBase = { title: string; link?: GiftLink; windowPhoto?: string };
+type GiftBase = { title: string; link?: GiftLink };
 
 export type LetterGift = GiftBase & { type: "letter"; body: string };
 export type PhotoGift = GiftBase & { type: "photo"; imageUrl: string; caption: string };

@@ -10,7 +10,7 @@ npm run build
 
 - **Edit gifts:** `lib/gifts.ts` → `GIFTS` (letter / photo / music / coupon; see the comment block at the top).
   Photo files go in `public/gifts/`; remote image hosts must be added to `images.remotePatterns` in `next.config.ts`.
-- **Window photos:** opened doors stay open as windows. Add `windowPhoto: "/windows/5.jpg"` to a day and put the file in `public/windows/`.
+- **Opened tiles** show the gift itself: coupons as a red ticket, photos fill the tile, letters as letter paper. Tap an opened tile for details.
 - **Date locking:** `lib/config.ts` → `TEST_MODE`. `true` opens every door; set `false` for production.
 - **Date preview:** on `npm run dev`, open `/?date=2026-12-05` or use the ◀ ▶ control (top right) to treat any date as today. Off on the deployed site unless `DATE_PREVIEW_IN_PRODUCTION` is `true` in `lib/config.ts`.
 - **Reset progress:** clear the `advent-opened-v1` and `advent-coupons-used-v1` localStorage keys.

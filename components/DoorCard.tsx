@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Lock, Mail, Music, Ticket, Image as ImageIcon, type LucideIcon } from "lucide-react";
-import type { GiftType } from "@/lib/gifts";
+import { Heart, Lock, Music } from "lucide-react";
+import type { Gift, GiftType } from "@/lib/gifts";
 
 /** `pending` = date not known yet (server render / hydration, TEST_MODE off). */
 export type DoorStatus = "pending" | "locked" | "unlocked" | "opened";
@@ -11,14 +11,7 @@ export type DoorStatus = "pending" | "locked" | "unlocked" | "opened";
 /** Tile size in the bento grid: 1x1, 2x1 or 2x2. */
 export type DoorSize = "single" | "wide" | "large";
 
-const SWING_MS = 850; // matches .door-panel transition in globals.css
-
-const TYPE_ICONS: Record<GiftType, LucideIcon> = {
-  letter: Mail,
-  photo: ImageIcon,
-  music: Music,
-  coupon: Ticket,
-};
+const SWING_MS = 1100; // matches the door-swing animation in globals.css
 
 const TYPE_LABELS: Record<GiftType, string> = {
   letter: "NOTE",
@@ -36,17 +29,20 @@ const NUMBER_SIZES: Record<DoorSize, string> = {
 type Props = {
   day: number;
   size: DoorSize;
-  giftType: GiftType;
+  gift: Gift;
   status: DoorStatus;
   isToday: boolean;
-  /** Photo shown in the window once the door is open. */
-  windowPhoto?: string;
+  couponUsed: boolean;
+  /** Called when the door has finished swinging open for the first time. */
+  onReveal: (day: number) => void;
+  /** Called when an already-open tile is tapped, to show its details. */
   onOpen: (day: number, trigger: HTMLButtonElement) => void;
   onLocked: (day: number) => void;
 };
 
-export default function DoorCard({ day, size, giftType, status, isToday, windowPhoto, onOpen, onLocked }: Props) {
+export default function DoorCard({ day, size, gift, status, isToday, couponUsed, onReveal, onOpen, onLocked }: Props) {
   const [swinging, setSwinging] = useState(false);
+  const [justRevealed, setJustRevealed] = useState(false);
   const [shaking, setShaking] = useState(false);
   const swingTimer = useRef<number | undefined>(undefined);
 
@@ -54,12 +50,10 @@ export default function DoorCard({ day, size, giftType, status, isToday, windowP
 
   const locked = status === "locked";
   const opened = status === "opened";
-  const doorOpen = opened || swinging;
-  const TypeIcon = TYPE_ICONS[giftType];
   const large = size === "large";
+  const radius = large ? "rounded-[1.4rem] sm:rounded-[2.2rem]" : "rounded-2xl sm:rounded-[1.6rem]";
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const button = event.currentTarget;
     if (status === "pending" || swinging) return;
     if (locked) {
       setShaking(true);
@@ -67,30 +61,30 @@ export default function DoorCard({ day, size, giftType, status, isToday, windowP
       return;
     }
     if (opened) {
-      onOpen(day, button);
+      onOpen(day, event.currentTarget);
       return;
     }
+    // First open: swing the door away and let the tile become the gift.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setSwinging(true);
     swingTimer.current = window.setTimeout(
       () => {
         setSwinging(false);
-        onOpen(day, button);
+        setJustRevealed(true);
+        onReveal(day);
       },
       reduceMotion ? 0 : SWING_MS,
     );
   };
 
-  const stateLabel = locked ? "잠김" : opened ? "열림, 이미 열어 본 선물" : "열림";
+  const stateLabel = locked ? "잠김" : opened ? `열림, ${gift.title}` : "열림";
 
-  // Frosted glass: lightly tinted and blurred so the window behind shows through softly.
+  // Frosted glass door colors.
   const glass = locked
     ? "border-white/12 bg-[linear-gradient(160deg,rgb(255_255_255/0.08),rgb(8_18_13/0.5)_60%)] text-cream/70 before:opacity-15"
     : isToday
       ? "border-apricot-light/80 bg-[linear-gradient(160deg,rgb(252_212_186/0.7),rgb(246_179_142/0.45)_60%,rgb(250_198_166/0.6))] text-ink"
       : "border-white/30 bg-[linear-gradient(160deg,rgb(255_255_255/0.22),rgb(255_255_255/0.06)_60%,rgb(255_255_255/0.12))] text-cream group-hover:bg-white/15";
-
-  const radius = large ? "rounded-[1.4rem] sm:rounded-[2.2rem]" : "rounded-2xl sm:rounded-[1.6rem]";
 
   return (
     <button
@@ -108,59 +102,46 @@ export default function DoorCard({ day, size, giftType, status, isToday, windowP
           shaking ? "motion-safe:animate-shake" : !locked && !swinging ? "motion-safe:group-hover:animate-wiggle-soft" : ""
         }`}
       >
-        {/* The window behind the door: a photo, or a warm lit-window scene */}
-        <span
-          className={`absolute inset-0 overflow-hidden border-2 bg-pine-deep ${radius} ${
-            opened ? (isToday ? "border-apricot" : "border-gold/70") : "border-pine-light"
-          }`}
-        >
-          {windowPhoto ? (
-            <Image
-              src={windowPhoto}
-              alt=""
-              fill
-              sizes={large ? "(max-width: 672px) 50vw, 336px" : "(max-width: 672px) 25vw, 168px"}
-              className="object-cover"
-            />
+        {/* Behind the door: the gift itself once opening starts, a warm dark scene before that */}
+        <span className={`absolute inset-0 overflow-hidden ${radius}`}>
+          {opened || swinging ? (
+            <span
+              onAnimationEnd={(event) => {
+                event.stopPropagation();
+                setJustRevealed(false);
+              }}
+              className={`absolute inset-0 ${justRevealed ? "motion-safe:animate-reveal" : ""}`}
+            >
+              <GiftFace gift={gift} large={large} couponUsed={couponUsed} />
+            </span>
           ) : (
             <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_125%,rgb(232_168_58/0.6),transparent_65%),linear-gradient(180deg,#0f2219,#1f3d2e)]" />
           )}
 
-          {/* Recessed-window depth */}
-          <span aria-hidden className="absolute inset-0 shadow-[inset_0_6px_16px_rgb(0_0_0/0.5)]" />
-
-          {/* Shadow the open door casts across the window */}
-          <span
-            aria-hidden
-            className={`absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-black/50 to-transparent transition-opacity duration-700 ${
-              doorOpen ? "opacity-100" : "opacity-0"
-            }`}
-          />
-
-          {opened && !windowPhoto && (
-            <TypeIcon
-              aria-hidden
-              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-gold-light/90 ${large ? "size-10" : "size-5 sm:size-7"}`}
-              strokeWidth={1.5}
-            />
+          {/* Shadow the swinging door casts across the tile */}
+          {swinging && (
+            <span aria-hidden className="door-cast-shadow absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-black/55 to-transparent" />
           )}
         </span>
 
-        {/* The frosted-glass door, hinged on its left edge */}
-        <span
-          data-open={doorOpen}
-          className={`door-panel frost absolute inset-0 overflow-hidden border backdrop-blur-[5px] transition-colors ${radius} ${glass}`}
-        >
-          {/* Label, lock and number fade out as the door opens */}
-          <span className={`absolute inset-0 transition-opacity duration-300 ${doorOpen ? "opacity-0" : "opacity-100"}`}>
+        {/* The frosted-glass door. Gone once open: it swings all the way and disappears. */}
+        {!opened && (
+          <span
+            data-swinging={swinging}
+            className={`door-panel frost absolute inset-0 overflow-hidden border backdrop-blur-[5px] transition-colors ${radius} ${glass}`}
+          >
             <span
               className={`absolute flex items-center gap-1.5 font-label uppercase leading-none tracking-[0.18em] ${
                 large ? "left-4 top-4 text-[11px] sm:left-7 sm:top-7 sm:text-sm" : "left-2 top-2 text-[7px] sm:left-4 sm:top-4 sm:text-xs"
               } ${isToday ? "text-ink/75" : "opacity-75"}`}
             >
-              {TYPE_LABELS[giftType]}
+              {TYPE_LABELS[gift.type]}
               {isToday && !locked && (
-                <span className={`rounded-full bg-ink/80 px-1.5 py-0.5 font-sans tracking-normal text-apricot-light ${large ? "" : "hidden sm:inline"}`}>오늘</span>
+                <span
+                  className={`rounded-full bg-ink/80 px-1.5 py-0.5 font-sans tracking-normal text-apricot-light ${large ? "" : "hidden sm:inline"}`}
+                >
+                  오늘
+                </span>
               )}
             </span>
 
@@ -179,17 +160,73 @@ export default function DoorCard({ day, size, giftType, status, isToday, windowP
             >
               {day}
             </span>
-          </span>
 
-          {/* Half-circle notch on the right edge, like a finger pull */}
-          <span
-            aria-hidden
-            className={`absolute right-0 top-1/2 aspect-square -translate-y-1/2 translate-x-1/2 rounded-full border border-white/10 bg-black/30 shadow-[inset_0_2px_6px_rgb(0_0_0/0.45)] ${
-              large ? "h-[22%]" : "h-[44%]"
-            }`}
-          />
-        </span>
+            {/* Half-circle notch on the right edge, like a finger pull */}
+            <span
+              aria-hidden
+              className={`absolute right-0 top-1/2 aspect-square -translate-y-1/2 translate-x-1/2 rounded-full border border-white/10 bg-black/30 shadow-[inset_0_2px_6px_rgb(0_0_0/0.45)] ${
+                large ? "h-[22%]" : "h-[44%]"
+              }`}
+            />
+          </span>
+        )}
       </span>
     </button>
   );
+}
+
+/** What an opened tile shows: the coupon, the photo, or a letter-paper note. */
+function GiftFace({ gift, large, couponUsed }: { gift: Gift; large: boolean; couponUsed: boolean }) {
+  switch (gift.type) {
+    case "coupon":
+      return (
+        <span className="absolute inset-0 flex items-center justify-center bg-berry shadow-[inset_0_0_18px_rgb(0_0_0/0.3)]">
+          <span
+            aria-hidden
+            className={`absolute border border-dashed border-cream/50 ${
+              large ? "inset-3 rounded-[1rem] sm:inset-5 sm:rounded-[1.6rem]" : "inset-1.5 rounded-xl sm:inset-2.5 sm:rounded-[1.1rem]"
+            }`}
+          />
+          <span
+            className={`relative line-clamp-2 px-3 text-center font-bold leading-snug text-cream ${large ? "text-base sm:text-2xl" : "text-[9px] sm:text-sm"} ${
+              couponUsed ? "opacity-60" : ""
+            }`}
+          >
+            {gift.title}
+          </span>
+          {couponUsed && (
+            <span
+              className={`absolute rotate-12 rounded-sm border border-gold bg-berry px-1 font-bold leading-tight text-gold ${
+                large ? "right-5 top-5 text-sm sm:right-8 sm:top-8" : "right-1.5 top-1 text-[6px] sm:right-3 sm:top-2.5 sm:text-[10px]"
+              }`}
+            >
+              사용 완료
+            </span>
+          )}
+        </span>
+      );
+    case "photo":
+      return (
+        <Image
+          src={gift.imageUrl}
+          alt=""
+          fill
+          sizes={large ? "(max-width: 672px) 50vw, 336px" : "(max-width: 672px) 25vw, 168px"}
+          className="object-cover"
+        />
+      );
+    case "music":
+      return (
+        <span className="absolute inset-0 flex items-center justify-center bg-ink">
+          <Music aria-hidden className={`text-gold-light ${large ? "size-12" : "size-5 sm:size-7"}`} strokeWidth={1.5} />
+        </span>
+      );
+    case "letter":
+      return (
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-cream bg-[repeating-linear-gradient(transparent,transparent_9px,rgb(179_38_45/0.12)_10px)] sm:bg-[repeating-linear-gradient(transparent,transparent_15px,rgb(179_38_45/0.12)_16px)]">
+          <Heart aria-hidden className={`text-berry ${large ? "size-9 sm:size-12" : "size-4 sm:size-6"}`} strokeWidth={1.6} />
+          {large && <span className="px-4 text-center font-serif text-sm text-ink sm:text-lg">{gift.title}</span>}
+        </span>
+      );
+  }
 }

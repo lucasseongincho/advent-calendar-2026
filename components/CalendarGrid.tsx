@@ -61,15 +61,21 @@ export default function CalendarGrid() {
     return opened.includes(day) ? "opened" : "unlocked";
   };
 
-  const handleOpen = useCallback(
-    (day: number, trigger: HTMLButtonElement) => {
-      triggerRef.current = trigger;
-      setOpened((prev) => (prev.includes(day) ? prev : [...prev, day]));
+  // First open: the door swings away and the tile itself becomes the gift.
+  const handleReveal = useCallback(
+    (day: number) => {
       setToast(null);
-      setActiveDay(day);
+      setOpened((prev) => (prev.includes(day) ? prev : [...prev, day]));
     },
     [setOpened],
   );
+
+  // Tapping an opened tile shows the full gift (letter, coupon button, ...).
+  const handleOpen = useCallback((day: number, trigger: HTMLButtonElement) => {
+    triggerRef.current = trigger;
+    setToast(null);
+    setActiveDay(day);
+  }, []);
 
   const handleLocked = (day: number) => {
     if (!today) return;
@@ -102,10 +108,11 @@ export default function CalendarGrid() {
                 <DoorCard
                   day={day}
                   size={layout?.size ?? "single"}
-                  giftType={gift.type}
+                  gift={gift}
                   status={statusFor(day)}
                   isToday={today !== null && today.month === 11 && today.date === day}
-                  windowPhoto={gift.windowPhoto}
+                  couponUsed={couponsUsed.includes(day)}
+                  onReveal={handleReveal}
                   onOpen={handleOpen}
                   onLocked={handleLocked}
                 />
