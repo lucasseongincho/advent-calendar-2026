@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#2c3a22"/><stop offset="1" stop-color="#0d1d15"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ffe7a3" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="250" cy="210" r="110" fill="url(#halo)"/><circle cx="400" cy="160" r="120" fill="url(#halo)"/><circle cx="550" cy="230" r="105" fill="url(#halo)"/>
+  <g fill="#f3e9d2"><rect x="215" y="260" width="70" height="230" rx="6"/><rect x="362" y="210" width="76" height="280" rx="6"/><rect x="518" y="280" width="64" height="210" rx="6"/></g>
+  <g fill="#e6d7b5"><path d="M215 270 q10 30 20 0 z"/><path d="M400 220 q10 40 22 0 z"/><path d="M560 290 q8 26 16 0 z"/></g>
+  <g stroke="#2a1f17" stroke-width="4"><path d="M250 260 v-14"/><path d="M400 210 v-16"/><path d="M550 280 v-14"/></g>
+  <g fill="#e8a83a"><path d="M250 246 q-16 -26 0 -56 q16 30 0 56z"/><path d="M400 194 q-18 -30 0 -64 q18 34 0 64z"/><path d="M550 266 q-15 -24 0 -52 q15 28 0 52z"/></g>
+  <g fill="#fff3c4"><path d="M250 244 q-7 -14 0 -30 q7 16 0 30z"/><path d="M400 192 q-8 -16 0 -34 q8 18 0 34z"/><path d="M550 264 q-6 -13 0 -28 q6 15 0 28z"/></g>
+  <rect x="140" y="490" width="520" height="24" rx="12" fill="#5a3420"/>
+  <g fill="#1f5a3a"><ellipse cx="170" cy="500" rx="50" ry="18"/><ellipse cx="630" cy="500" rx="50" ry="18"/></g>
+  <g fill="#b3262d"><circle cx="150" cy="490" r="9"/><circle cx="170" cy="485" r="9"/><circle cx="640" cy="490" r="9"/><circle cx="620" cy="486" r="9"/></g>
+</svg>

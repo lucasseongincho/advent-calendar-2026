@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  images: {
+    // Photo gifts can use files in /public, or remote images from hosts listed here.
+    remotePatterns: [new URL("https://images.unsplash.com/**")],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
