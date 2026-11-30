@@ -70,7 +70,8 @@ export default function CalendarGrid() {
     [setOpened],
   );
 
-  // Tapping an opened tile shows the full gift (letter, coupon button, ...).
+  // Shows the full gift (letter, coupon button, ...): right after the first
+  // reveal, and whenever an opened tile is tapped.
   const handleOpen = useCallback((day: number, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger;
     setToast(null);

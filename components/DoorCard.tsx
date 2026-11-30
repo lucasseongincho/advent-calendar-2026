@@ -12,6 +12,7 @@ export type DoorStatus = "pending" | "locked" | "unlocked" | "opened";
 export type DoorSize = "single" | "wide" | "large";
 
 const SWING_MS = 1100; // matches the door-swing animation in globals.css
+const REVEAL_PAUSE_MS = 600; // let the revealed gift be seen before the popup opens
 
 const TYPE_LABELS: Record<GiftType, string> = {
   letter: "NOTE",
@@ -35,7 +36,7 @@ type Props = {
   couponUsed: boolean;
   /** Called when the door has finished swinging open for the first time. */
   onReveal: (day: number) => void;
-  /** Called when an already-open tile is tapped, to show its details. */
+  /** Called to show a gift's details: after the first reveal, and when an opened tile is tapped. */
   onOpen: (day: number, trigger: HTMLButtonElement) => void;
   onLocked: (day: number) => void;
 };
@@ -44,9 +45,9 @@ export default function DoorCard({ day, size, gift, status, isToday, couponUsed,
   const [swinging, setSwinging] = useState(false);
   const [justRevealed, setJustRevealed] = useState(false);
   const [shaking, setShaking] = useState(false);
-  const swingTimer = useRef<number | undefined>(undefined);
+  const timers = useRef<number[]>([]);
 
-  useEffect(() => () => window.clearTimeout(swingTimer.current), []);
+  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
 
   const locked = status === "locked";
   const opened = status === "opened";
@@ -64,16 +65,21 @@ export default function DoorCard({ day, size, gift, status, isToday, couponUsed,
       onOpen(day, event.currentTarget);
       return;
     }
-    // First open: swing the door away and let the tile become the gift.
+    // First open: swing the door away, let the tile become the gift, then show
+    // the details in the popup.
+    const button = event.currentTarget;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setSwinging(true);
-    swingTimer.current = window.setTimeout(
-      () => {
-        setSwinging(false);
-        setJustRevealed(true);
-        onReveal(day);
-      },
-      reduceMotion ? 0 : SWING_MS,
+    timers.current.push(
+      window.setTimeout(
+        () => {
+          setSwinging(false);
+          setJustRevealed(true);
+          onReveal(day);
+          timers.current.push(window.setTimeout(() => onOpen(day, button), reduceMotion ? 0 : REVEAL_PAUSE_MS));
+        },
+        reduceMotion ? 0 : SWING_MS,
+      ),
     );
   };
 
