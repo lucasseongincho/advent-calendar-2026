@@ -73,9 +73,10 @@ export const GIFTS: Record<number, Gift> = {
     body: "너랑 있으면 별거 아닌 얘기에도 계속 웃게 돼.\n\n원래 이렇게 잘 웃는 사람 아니었는데.",
   },
   8: {
-    type: "coupon",
-    title: "집 앞까지 데려다주기",
-    description: "늦은 날, 추운 날, 아니면 그냥 조금 더 같이 걷고 싶은 날. 언제든 사용 가능.",
+    type: "photo",
+    title: "선희와 Cloister",
+    imageUrl: "/gifts/cloister.jpg",
+    caption: "이쁜풍경이랑 이쁜선희 같이 봐서 좋았던날",
   },
   9: {
     type: "letter",
