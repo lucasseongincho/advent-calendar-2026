@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Lock, Mail, Music, Ticket, Image as ImageIcon, type LucideIcon } from "lucide-react";
 import type { GiftType } from "@/lib/gifts";
 
 /** `pending` = date not known yet (server render / hydration, TEST_MODE off). */
 export type DoorStatus = "pending" | "locked" | "unlocked" | "opened";
 
-const SWING_MS = 700; // matches .door-panel transition in globals.css
+const SWING_MS = 850; // matches .door-panel transition in globals.css
 
 const TYPE_ICONS: Record<GiftType, LucideIcon> = {
   letter: Mail,
@@ -21,11 +22,13 @@ type Props = {
   giftType: GiftType;
   status: DoorStatus;
   isToday: boolean;
+  /** Photo shown in the window once the door is open. */
+  windowPhoto?: string;
   onOpen: (day: number, trigger: HTMLButtonElement) => void;
   onLocked: (day: number) => void;
 };
 
-export default function DoorCard({ day, giftType, status, isToday, onOpen, onLocked }: Props) {
+export default function DoorCard({ day, giftType, status, isToday, windowPhoto, onOpen, onLocked }: Props) {
   const [swinging, setSwinging] = useState(false);
   const [shaking, setShaking] = useState(false);
   const swingTimer = useRef<number | undefined>(undefined);
@@ -62,11 +65,12 @@ export default function DoorCard({ day, giftType, status, isToday, onOpen, onLoc
 
   const stateLabel = locked ? "잠김" : opened ? "열림, 이미 열어 본 선물" : "열림";
 
+  // Frosted glass: lightly tinted and blurred so the window behind shows through softly.
   const glass = locked
-    ? "border-white/10 bg-[linear-gradient(135deg,rgb(255_255_255/0.07),rgb(0_0_0/0.12)_50%,rgb(255_255_255/0.03))] text-cream/35 before:opacity-10"
+    ? "border-white/10 bg-[linear-gradient(135deg,rgb(20_41_31/0.55),rgb(8_18_13/0.7))] text-cream/35 before:opacity-15"
     : isToday
-      ? "border-apricot-light/80 bg-[linear-gradient(135deg,rgb(252_212_186/0.85),rgb(246_179_142/0.6)_50%,rgb(250_198_166/0.75))] text-ink"
-      : "border-white/25 bg-[linear-gradient(135deg,rgb(255_255_255/0.24),rgb(255_255_255/0.07)_50%,rgb(255_255_255/0.14))] text-cream group-hover:bg-white/20";
+      ? "border-apricot-light/80 bg-[linear-gradient(135deg,rgb(252_212_186/0.62),rgb(246_179_142/0.42)_55%,rgb(250_198_166/0.55))] text-ink"
+      : "border-white/30 bg-[linear-gradient(135deg,rgb(255_255_255/0.2),rgb(255_255_255/0.06)_55%,rgb(255_255_255/0.12))] text-cream group-hover:bg-white/15";
 
   return (
     <button
@@ -90,26 +94,51 @@ export default function DoorCard({ day, giftType, status, isToday, onOpen, onLoc
               : ""
         }`}
       >
-        {/* Inside of the door, revealed when it swings open */}
+        {/* The window behind the door: a photo, or a warm lit-window scene */}
         <span
-          className={`absolute inset-0 flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 ${
-            doorOpen ? "" : "invisible"
-          } ${
-            opened
-              ? `${isToday ? "border-apricot" : "border-gold"} bg-[radial-gradient(circle_at_center,#3a3216_0%,#1b2a1c_70%)] motion-safe:animate-glow`
-              : "border-pine-light bg-pine-deep"
+          className={`absolute inset-0 overflow-hidden rounded-xl border-2 bg-pine-deep ${
+            opened ? (isToday ? "border-apricot" : "border-gold/80") : "border-pine-light"
           }`}
         >
-          <TypeIcon aria-hidden className="size-6 text-gold sm:size-7" strokeWidth={1.6} />
-          <span className="font-display text-lg font-bold text-gold-light sm:text-xl">{day}</span>
+          {windowPhoto ? (
+            <Image src={windowPhoto} alt="" fill sizes="(max-width: 768px) 33vw, 200px" className="object-cover" />
+          ) : (
+            <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgb(232_168_58/0.6),transparent_62%),radial-gradient(circle_at_75%_22%,rgb(243_233_210/0.35)_0,rgb(243_233_210/0.35)_6%,transparent_7%),linear-gradient(180deg,#0f2219,#1f3d2e)]" />
+          )}
+
+          {/* Recessed-window depth */}
+          <span aria-hidden className="absolute inset-0 shadow-[inset_0_6px_16px_rgb(0_0_0/0.5)]" />
+
+          {/* Shadow the open door casts across the window */}
+          <span
+            aria-hidden
+            className={`absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-black/50 to-transparent transition-opacity duration-700 ${
+              doorOpen ? "opacity-100" : "opacity-0"
+            }`}
+          />
+
+          {opened && (
+            <>
+              {!windowPhoto && (
+                <TypeIcon
+                  aria-hidden
+                  className="absolute left-1/2 top-[42%] size-6 -translate-x-1/2 -translate-y-1/2 text-gold-light/90 sm:size-7"
+                  strokeWidth={1.5}
+                />
+              )}
+              <span className="absolute bottom-1.5 right-1.5 rounded-md bg-ink/70 px-1.5 font-numeral text-sm leading-6 text-cream sm:text-base">
+                {day}
+              </span>
+            </>
+          )}
         </span>
 
         {/* The frosted-glass door, hinged on its left edge */}
         <span
           data-open={doorOpen}
-          className={`door-panel frost absolute inset-0 overflow-hidden rounded-xl border backdrop-blur-md shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_22px_rgb(0_0_0/0.35)] transition-colors ${glass}`}
+          className={`door-panel frost absolute inset-0 overflow-hidden rounded-xl border backdrop-blur-[5px] transition-colors ${glass}`}
         >
-          {/* Window mullions etched into the glass */}
+          {/* Etched inner pane line */}
           <span aria-hidden className="absolute inset-2.5 rounded-lg border border-current opacity-20" />
 
           <span className="absolute inset-0 flex flex-col items-center justify-center gap-1">
@@ -118,7 +147,9 @@ export default function DoorCard({ day, giftType, status, isToday, onOpen, onLoc
                 오늘
               </span>
             )}
-            <span className="font-display text-3xl font-bold leading-none drop-shadow-sm sm:text-4xl">{day}</span>
+            <span className="font-numeral text-4xl font-medium leading-none [text-shadow:0_1px_6px_rgb(0_0_0/0.25)] sm:text-5xl">
+              {day}
+            </span>
           </span>
 
           {/* Door knob */}

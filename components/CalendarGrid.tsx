@@ -94,6 +94,7 @@ export default function CalendarGrid() {
                 giftType={gift.type}
                 status={statusFor(day)}
                 isToday={today !== null && today.month === 11 && today.date === day}
+                windowPhoto={gift.windowPhoto}
                 onOpen={handleOpen}
                 onLocked={handleLocked}
               />
