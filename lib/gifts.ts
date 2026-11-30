@@ -50,7 +50,7 @@ export const GIFTS: Record<number, Gift> = {
   3: {
     type: "letter",
     title: "요즘 자주 있는 일",
-    body: "핸드폰 알림이 울리면 혹시 너일까 하고 먼저 보게 돼.\n\n아니면 조금 아쉽고.",
+    body: "핸드폰 알림이 울리면 혹시 선희일까 하고 먼저 보게 돼.\n\n아니면 조금 아쉽고 맞으면 신나고 ㅎㅎ",
   },
   4: {
     type: "coupon",
@@ -58,9 +58,10 @@ export const GIFTS: Record<number, Gift> = {
     description: "\"아무거나\"는 금지. 먹고 싶은 거 말하면 바로 거기로 갑니다.",
   },
   5: {
-    type: "letter",
-    title: "솔직히",
-    body: "같이 있으면 시간이 진짜 빨리 가.\n\n그래서 헤어질 때마다 조금 억울해.",
+    type: "photo",
+    title: "선희와 Cloister",
+    imageUrl: "/gifts/cloister.jpg",
+    caption: "이쁜풍경이랑 이쁜선희 같이 봐서 좋았던날",
   },
   6: {
     type: "coupon",
@@ -69,19 +70,19 @@ export const GIFTS: Record<number, Gift> = {
   },
   7: {
     type: "letter",
-    title: "이상한 점",
-    body: "너랑 있으면 별거 아닌 얘기에도 계속 웃게 돼.\n\n원래 이렇게 잘 웃는 사람 아니었는데.",
+    title: "물리법칙이 모순되는 순간",
+    body: "선희랑 같이 있으면 시간이 진짜 빨리 가.\n\n분명히 1-2시간만 있었던거 같은데 어느새 헤어질 시간되고 ㅠㅠ.",
   },
   8: {
     type: "photo",
-    title: "선희와 Cloister",
-    imageUrl: "/gifts/cloister.jpg",
-    caption: "이쁜풍경이랑 이쁜선희 같이 봐서 좋았던날",
+    title: "Tomi Jazz",
+    imageUrl: "/gifts/tomi jazz.jpg",
+    caption: "뚝딱거려서 빼빼로 하나 주는것도 힘들어 하던 날",
   },
   9: {
     type: "letter",
     title: "아직 모르는 것들",
-    body: "좋아하는 음식, 싫어하는 날씨, 기분 안 좋을 때 듣는 노래.\n\n아직 모르는 게 많아서 하나씩 알아가는 게 재밌어.",
+    body: "좋아하는 동물, 싫어하는 날씨, 기분 안 좋을 때 듣는 노래.\n\n아직 너에 대해 모르는 게 많아서 하나씩 알아가는게 재밌어. \n\n앞으로 많이 알아가자!",
   },
   10: {
     type: "coupon",
@@ -91,28 +92,27 @@ export const GIFTS: Record<number, Gift> = {
   11: {
     type: "letter",
     title: "날씨 얘기",
-    body: "요즘 많이 추워졌으니까 따뜻하게 입고 다녀.\n\n잔소리 아니고, 그냥 신경 쓰여서 그래.",
+    body: "요즘 많이 추워졌으니까 따뜻하게 입고 다녀.\n\n잔소리 아니고 선희가 춥지않았으면 좋겠어서 그래.",
   },
   12: {
     type: "coupon",
-    title: "디저트는 따로",
-    description: "밥 먹고 \"디저트 배는 따로 있어\" 하면 군말 없이 따라갑니다. 계산도 제가.",
+    title: "모드변경",
+    description: "맘 내킬때 \"카스 모드변경해줘\" 하면 군말 없이 에겐에서 테토로 바뀔게(잘 될지는 모르겠음).",
   },
   13: {
     type: "letter",
     title: "벌써 절반",
-    body: "여기까지 매일 열어 줬다면, 그것만으로도 준비한 보람이 있어.\n\n남은 것도 잘 부탁해.",
+    body: "여기까지 매일 열었다면 벌써 절반이나 온거야 ㅎㅎ.\n\n내일 뉴욕 돌아가니까 저녁에 보자!",
   },
   14: {
-    type: "coupon",
-    title: "영화 고르기",
-    description: "보고 싶은 영화 하나. 무서운 걸 골라도 참고 봅니다. (아마도)",
-    validUntil: "2027-02-28",
+    type: "letter",
+    title: "FINALLY",
+    body: "약 한달만에 선희 실물영접하는날.\n\n뉴욕 돌아가서 보면 뽀뽀 개해준다는 약속 나 안까먹었어. 기대 많이 하고 있으니까 밀당없이 부탁해",
   },
   15: {
     type: "letter",
-    title: "어린 왕자에서",
-    body: "“네가 오후 네 시에 온다면, 나는 세 시부터 행복해지기 시작할 거야.”\n— 생텍쥐페리, 『어린 왕자』\n\n요즘 만나기로 한 날마다 이 말이 무슨 뜻인지 알 것 같아.",
+    title: "작은 바램",
+    body: "올겨울에 같이 눈 오는 거 보고 싶어.\n\n첫눈(둘이같이 보는) 오면 내가 먼저 연락할게.",
   },
   16: {
     type: "coupon",
@@ -120,9 +120,10 @@ export const GIFTS: Record<number, Gift> = {
     description: "기분 안 좋은 날 이 쿠폰 보내 줘. 맛있는 거 들고 갈게. 이유는 안 물어볼게.",
   },
   17: {
-    type: "letter",
-    title: "티는 안 냈지만",
-    body: "바쁠 텐데 연락 챙겨 주는 거, 별거 아닌 얘기도 끝까지 들어 주는 거.\n\n다 알고 있고, 고마워.",
+    type: "photo",
+    title: "Macy's",
+    imageUrl: "/gifts/macy's.jpg",
+    caption: "하라는 Macy's 구경은 안하고 선희만 구경한 날",
   },
   18: {
     type: "coupon",
@@ -131,13 +132,14 @@ export const GIFTS: Record<number, Gift> = {
   },
   19: {
     type: "letter",
-    title: "작은 바람",
-    body: "올겨울에 같이 눈 오는 거 보고 싶어.\n\n첫눈 오면 내가 먼저 연락할게. 물론 너가 먼저 해도 돼.",
+    title: "어린 왕자에서",
+    body: "“네가 오후 네 시에 온다면, 나는 세 시부터 행복해지기 시작할 거야.”\n— 생텍쥐페리, 『어린 왕자』\n\n요즘 만나기로 한 날마다 이 말이 무슨 뜻인지 알 것 같아.",
   },
   20: {
     type: "coupon",
-    title: "노래방 선곡권",
-    description: "부르라는 노래 뭐든 부릅니다. 음정은 보장 못 해요.",
+    title: "영화 고르기",
+    description: "보고 싶은 영화 하나. 무서운 걸 골라도 참고 봅니다. (아마도)",
+    validUntil: "2027-12-25",
   },
   21: {
     type: "letter",
@@ -151,9 +153,10 @@ export const GIFTS: Record<number, Gift> = {
     validUntil: "2027-12-24",
   },
   23: {
-    type: "letter",
-    title: "이틀 남았다",
-    body: "크리스마스에 먹고 싶은 거 하나만 정해 둬.\n\n나머지는 내가 준비할게.",
+    type: "photo",
+    title: "Beacon",
+    imageUrl: "/gifts/Beacon.jpg",
+    caption: "선희 옆에서 생각이 많아진 카스. \n\n이때 두근두근 했을듯",
   },
   24: {
     type: "coupon",
@@ -164,7 +167,7 @@ export const GIFTS: Record<number, Gift> = {
   25: {
     type: "letter",
     title: "메리 크리스마스",
-    body: "25개 다 열어 줘서 고마워.\n\n같이 보내는 첫 크리스마스라 조금 신경 써 봤어. 앞으로도 잘 부탁해.",
+    body: "25개 다 열어 줘서 고마워.\n\n같이 보내는 첫 크리스마스라 조금 신경 써 봤어. 내년, 내후년 크리스마스에도 같이 열자. 너가 내 삶에 들어와서 요즘 너무 행복해",
   },
 };
 
