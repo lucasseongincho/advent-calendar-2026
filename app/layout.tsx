@@ -38,9 +38,22 @@ const gowunDodum = Gowun_Dodum({
   preload: false,
 });
 
+// The tab title stays in English; link previews (KakaoTalk, iMessage, ...) read
+// the Open Graph title and description below.
 export const metadata: Metadata = {
   title: "Sunnie's Christmas Countdown",
-  description: "매일 하나씩 열어 보는 크리스마스 어드벤트 캘린더",
+  description: "크리스마스까지 하루에 하나씩 열어보세요!!",
+  openGraph: {
+    title: "선희 잼컨",
+    description: "크리스마스까지 하루에 하나씩 열어보세요!!",
+    type: "website",
+    locale: "ko_KR",
+  },
+  twitter: {
+    card: "summary",
+    title: "선희 잼컨",
+    description: "크리스마스까지 하루에 하나씩 열어보세요!!",
+  },
 };
 
 export const viewport: Viewport = {
