@@ -39,7 +39,7 @@ const gowunDodum = Gowun_Dodum({
 });
 
 export const metadata: Metadata = {
-  title: "12월의 작은 선물들 · Advent Calendar",
+  title: "Sunnie's Christmas Countdown",
   description: "매일 하나씩 열어 보는 크리스마스 어드벤트 캘린더",
 };
 

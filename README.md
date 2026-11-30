@@ -1,4 +1,4 @@
-# 12월의 작은 선물들 · Advent Calendar
+# Sunnie's Christmas Countdown
 
 Next.js (App Router) + Tailwind CSS advent calendar with 25 doors in date order, Dec 1–25.
 

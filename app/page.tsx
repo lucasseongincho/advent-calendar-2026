@@ -13,9 +13,9 @@ export default function Home() {
             Advent Calendar
             <Sparkles aria-hidden className="size-3.5" />
           </p>
-          <h1 className="font-display text-4xl font-bold text-cream sm:text-5xl">12월의 작은 선물들</h1>
+          <h1 className="font-display text-4xl font-bold text-cream sm:text-5xl">{"Sunnie's Christmas Countdown"}</h1>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-cream/75 sm:text-base">
-            크리스마스까지 하루에 하나씩, 작은 문을 열어 보세요.
+            크리스마스까지 하루에 하나씩 열어보세요!!
           </p>
         </header>
 
