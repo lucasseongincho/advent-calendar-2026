@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import DatePreview from "@/components/DatePreview";
 import DoorCard, { type DoorStatus } from "@/components/DoorCard";
 import GiftModal from "@/components/GiftModal";
 import Toast, { type ToastMessage } from "@/components/Toast";
 import { STORAGE_KEYS, TEST_MODE, TOTAL_DAYS } from "@/lib/config";
 import { daysUntil, isDayUnlocked, localDayKey, parseLocalDayKey } from "@/lib/date";
 import { getGift } from "@/lib/gifts";
+import { DATE_PREVIEW_ENABLED, usePreviewDateKey } from "@/lib/preview";
 import { isNumberArray, useLocalStorage } from "@/lib/storage";
 
 const DAYS = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
@@ -34,7 +36,9 @@ function useTodayKey(): string | null {
 export default function CalendarGrid() {
   const [opened, setOpened] = useLocalStorage(STORAGE_KEYS.opened, NO_DAYS, isNumberArray);
   const [couponsUsed, setCouponsUsed] = useLocalStorage(STORAGE_KEYS.couponsUsed, NO_DAYS, isNumberArray);
-  const todayKey = useTodayKey();
+  const realTodayKey = useTodayKey();
+  const previewKey = usePreviewDateKey();
+  const todayKey = previewKey ?? realTodayKey;
 
   const [activeDay, setActiveDay] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
@@ -110,6 +114,8 @@ export default function CalendarGrid() {
       )}
 
       <Toast message={toast} onDismiss={dismissToast} />
+
+      {DATE_PREVIEW_ENABLED && realTodayKey && <DatePreview realTodayKey={realTodayKey} previewKey={previewKey} />}
     </>
   );
 }

@@ -18,6 +18,22 @@ export function localDayKey(now: Date): string {
   return `${year}-${String(month + 1).padStart(2, "0")}-${String(date).padStart(2, "0")}`;
 }
 
+/** True for a real calendar date written as "YYYY-MM-DD". */
+export function isLocalDayKey(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const [year, month, date] = match.slice(1).map(Number);
+  const d = new Date(Date.UTC(year, month - 1, date));
+  return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === date;
+}
+
+/** Moves a "YYYY-MM-DD" key by whole days. */
+export function shiftLocalDayKey(key: string, days: number): string {
+  const { year, month, date } = parseLocalDayKey(key);
+  const d = new Date(Date.UTC(year, month, date + days));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+
 export function parseLocalDayKey(key: string): LocalDay {
   const [year, month, date] = key.split("-").map(Number);
   return { year, month: month - 1, date };
