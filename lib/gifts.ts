@@ -39,7 +39,7 @@ export const GIFTS: Record<number, Gift> = {
   1: {
     type: "letter",
     title: "첫 번째 문",
-    body: "25일 동안 매일 작은 거 하나씩 준비해 봤어.\n\n대단한 건 아니니까 기대는 조금만 하고, 그래도 매일 하나씩 열어 봐 줘.",
+    body: "25일 동안 매일 작은 거 하나씩 준비해 봤어.\n\n대단한 건 아니니까 기대는 조금만 하고, 크리스마스까지 잼컨 하나씩 까보자!",
   },
   2: {
     type: "coupon",
