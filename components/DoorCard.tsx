@@ -117,19 +117,12 @@ export default function DoorCard({ day, giftType, status, isToday, windowPhoto, 
             }`}
           />
 
-          {opened && (
-            <>
-              {!windowPhoto && (
-                <TypeIcon
-                  aria-hidden
-                  className="absolute left-1/2 top-[42%] size-6 -translate-x-1/2 -translate-y-1/2 text-gold-light/90 sm:size-7"
-                  strokeWidth={1.5}
-                />
-              )}
-              <span className="absolute bottom-1.5 right-1.5 rounded-md bg-ink/70 px-1.5 font-numeral text-sm leading-6 text-cream sm:text-base">
-                {day}
-              </span>
-            </>
+          {opened && !windowPhoto && (
+            <TypeIcon
+              aria-hidden
+              className="absolute left-1/2 top-[42%] size-6 -translate-x-1/2 -translate-y-1/2 text-gold-light/90 sm:size-7"
+              strokeWidth={1.5}
+            />
           )}
         </span>
 
@@ -141,7 +134,12 @@ export default function DoorCard({ day, giftType, status, isToday, windowPhoto, 
           {/* Etched inner pane line */}
           <span aria-hidden className="absolute inset-2.5 rounded-lg border border-current opacity-20" />
 
-          <span className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+          {/* Number fades out as the door opens, so open windows show no number */}
+          <span
+            className={`absolute inset-0 flex flex-col items-center justify-center gap-1 transition-opacity duration-300 ${
+              doorOpen ? "opacity-0" : "opacity-100"
+            }`}
+          >
             {isToday && !locked && (
               <span className="rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-bold tracking-widest text-apricot-light sm:text-xs">
                 오늘
