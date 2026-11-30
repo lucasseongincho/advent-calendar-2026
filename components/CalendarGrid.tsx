@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import DoorCard, { type DoorStatus } from "@/components/DoorCard";
 import GiftModal from "@/components/GiftModal";
 import Toast, { type ToastMessage } from "@/components/Toast";
@@ -9,24 +9,8 @@ import { daysUntil, isDayUnlocked, localDayKey, parseLocalDayKey } from "@/lib/d
 import { getGift } from "@/lib/gifts";
 import { isNumberArray, useLocalStorage } from "@/lib/storage";
 
-const SORTED_DAYS = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
+const DAYS = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
 const NO_DAYS: number[] = [];
-
-function isOrder(value: unknown): value is number[] | null {
-  if (value === null) return true;
-  if (!isNumberArray(value) || value.length !== TOTAL_DAYS) return false;
-  const seen = new Set(value);
-  return seen.size === TOTAL_DAYS && SORTED_DAYS.every((day) => seen.has(day));
-}
-
-function shuffled(days: number[]): number[] {
-  const result = [...days];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
 
 // "Today" as a local-date string. `null` on the server, so nothing date-dependent
 // is baked into the HTML; re-checked every 30s and on tab focus to catch midnight.
@@ -48,7 +32,6 @@ function useTodayKey(): string | null {
 }
 
 export default function CalendarGrid() {
-  const [order, setOrder, hydrated] = useLocalStorage<number[] | null>(STORAGE_KEYS.order, null, isOrder);
   const [opened, setOpened] = useLocalStorage(STORAGE_KEYS.opened, NO_DAYS, isNumberArray);
   const [couponsUsed, setCouponsUsed] = useLocalStorage(STORAGE_KEYS.couponsUsed, NO_DAYS, isNumberArray);
   const todayKey = useTodayKey();
@@ -58,12 +41,6 @@ export default function CalendarGrid() {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const toastSeq = useRef(0);
 
-  // Shuffle once on first visit; afterwards the saved order is reused.
-  useEffect(() => {
-    if (hydrated && order === null) setOrder(shuffled(SORTED_DAYS));
-  }, [hydrated, order, setOrder]);
-
-  const days = order ?? SORTED_DAYS;
   const today = todayKey ? parseLocalDayKey(todayKey) : null;
 
   const statusFor = (day: number): DoorStatus => {
@@ -103,7 +80,7 @@ export default function CalendarGrid() {
   return (
     <>
       <ol className="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
-        {days.map((day) => {
+        {DAYS.map((day) => {
           const gift = getGift(day);
           if (!gift) return null;
           return (
