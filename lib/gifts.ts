@@ -59,13 +59,13 @@ export const GIFTS: Record<number, Gift> = {
     question: "카스가 선희 만나기 전에 제일 오래 고민하는 것은?",
     choices: ["데이트 장소", "옷", "메뉴", "머리 스타일"],
     answer: 1,
-    note: "선희 만나는 날엔 거울 앞에서 한참 고민해. 티 났어?",
+    note: "선희 만나는 날엔 몇 안되는 옷이라도 거울 앞에서 한참 고민해. 티 나?",
   },
   4: {
     type: "music",
     title: "너의 기사 - 데이먼스 이어",
     youtubeUrl: "https://youtu.be/uEcz_1NbEbU",
-    note: "준석이가 추천해 준 노래인데 듣자마자 띵곡이다 싶어서 선희한테도 들려주고 싶었어. 이어폰 끼고 들어 봐!",
+    note: "준석이가 추천해 준 노래인데 듣자마자 띵곡이다 싶어서 선희한테도 들려주고 싶었어. 또 나만 모르고 다 아는 노래인거 아니겠지?",
   },
   5: {
     type: "photo",
@@ -105,7 +105,7 @@ export const GIFTS: Record<number, Gift> = {
     question: "카스가 선희랑 꼭 같이 가 보고 싶은 여행지는?",
     choices: ["하와이", "파리", "아이슬란드", "일본"],
     answer: 3,
-    note: "언젠가 같이 일본 가서 맛있는 거 잔뜩 먹자!",
+    note: "같이 일본 가서 맛있는 거 잔뜩 먹고 예쁜 사진도 많이 찍자!",
   },
   12: {
     type: "coupon",
@@ -154,7 +154,7 @@ export const GIFTS: Record<number, Gift> = {
     question: "카스가 선희랑 꼭 같이 먹어 보고 싶은 음식은?",
     choices: ["오마카세", "간장게장", "마라탕", "랍스터"],
     answer: 1,
-    note: "밥도둑 간장게장, 같이 먹으러 가자!",
+    note: "여수 간장게장 나 진짜 기대가 커 선희야. 손가락 총 쏠 수 있는 맛이겠지?!?!",
   },
   21: {
     type: "letter",
