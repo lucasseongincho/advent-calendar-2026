@@ -25,6 +25,7 @@ const TYPE_LABELS: Record<GiftType, string> = {
   photo: "PHOTO",
   music: "MUSIC",
   coupon: "GIFT",
+  quiz: "QUIZ",
 };
 
 const NUMBER_SIZES: Record<DoorSize, string> = {
@@ -263,6 +264,17 @@ function GiftFace({ gift, large, couponUsed }: { gift: Gift; large: boolean; cou
       return (
         <span className="absolute inset-0 flex items-center justify-center bg-ink">
           <Music aria-hidden className={`text-gold-light ${large ? "size-12" : "size-5 sm:size-7"}`} strokeWidth={1.5} />
+        </span>
+      );
+    case "quiz":
+      return (
+        <span className="absolute inset-0 flex items-center justify-center bg-pine-light">
+          <span
+            aria-hidden
+            className={`font-display font-bold leading-none text-gold-light ${large ? "text-6xl sm:text-8xl" : "text-xl sm:text-4xl"}`}
+          >
+            ?
+          </span>
         </span>
       );
     case "letter":

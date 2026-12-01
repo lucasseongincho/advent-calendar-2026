@@ -12,4 +12,5 @@ export const TOTAL_DAYS = 25;
 export const STORAGE_KEYS = {
   opened: "advent-opened-v1",
   couponsUsed: "advent-coupons-used-v1",
+  quizAnswers: "advent-quiz-answers-v1",
 } as const;

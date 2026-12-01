@@ -11,6 +11,10 @@
 //   music  → { title, youtubeUrl, note }           유튜브 노래. watch?v=, youtu.be/, shorts/,
 //                                                   embed/ 형식의 주소를 모두 지원해요.
 //   coupon → { title, description, validUntil? }   쿠폰. "사용하기"를 누르면 사용 완료로 저장돼요.
+//   quiz   → { title, question, choices, answer, note? }
+//                                                   객관식 퀴즈. answer는 정답 보기의 순서
+//                                                   (0부터 시작). 한 번 고르면 답이 저장되고,
+//                                                   그 뒤에 정답과 note가 보여요.
 //
 // Any gift may also include an optional `link: { url, label }` button
 // (http/https URLs only).
@@ -32,7 +36,9 @@ export type PhotoGift = GiftBase & { type: "photo"; imageUrl: string; caption: s
 export type MusicGift = GiftBase & { type: "music"; youtubeUrl: string; note: string };
 export type CouponGift = GiftBase & { type: "coupon"; description: string; validUntil?: string };
 
-export type Gift = LetterGift | PhotoGift | MusicGift | CouponGift;
+export type QuizGift = GiftBase & { type: "quiz"; question: string; choices: string[]; answer: number; note?: string };
+
+export type Gift = LetterGift | PhotoGift | MusicGift | CouponGift | QuizGift;
 export type GiftType = Gift["type"];
 
 export const GIFTS: Record<number, Gift> = {
@@ -48,14 +54,18 @@ export const GIFTS: Record<number, Gift> = {
     validUntil: "2027-01-31",
   },
   3: {
-    type: "letter",
-    title: "요즘 자주 있는 일",
-    body: "핸드폰 알림이 울리면 혹시 선희일까 하고 먼저 보게 돼.\n\n아니면 조금 아쉽고 맞으면 신나고 ㅎㅎ",
+    type: "quiz",
+    title: "카스 퀴즈 ①",
+    question: "카스가 선희 만나기 전에 제일 오래 고민하는 것은?",
+    choices: ["데이트 장소", "옷", "메뉴", "머리 스타일"],
+    answer: 1,
+    note: "선희 만나는 날엔 거울 앞에서 한참 고민해. 티 났어?",
   },
   4: {
-    type: "coupon",
-    title: "메뉴 결정권",
-    description: "\"아무거나\"는 금지. 먹고 싶은 거 말하면 바로 거기로 갑니다.",
+    type: "music",
+    title: "너의 기사 - 데이먼스 이어",
+    youtubeUrl: "https://youtu.be/uEcz_1NbEbU",
+    note: "준석이가 추천해 준 노래인데 듣자마자 띵곡이다 싶어서 선희한테도 들려주고 싶었어. 이어폰 끼고 들어 봐!",
   },
   5: {
     type: "photo",
@@ -90,9 +100,12 @@ export const GIFTS: Record<number, Gift> = {
     description: "\"이제 자야지\" 하고 나서 30분 더. 졸려도 먼저 안 끊습니다.",
   },
   11: {
-    type: "letter",
-    title: "날씨 얘기",
-    body: "요즘 많이 추워졌으니까 따뜻하게 입고 다녀.\n\n잔소리 아니고 선희가 춥지않았으면 좋겠어서 그래.",
+    type: "quiz",
+    title: "카스 퀴즈 ②",
+    question: "카스가 선희랑 꼭 같이 가 보고 싶은 여행지는?",
+    choices: ["하와이", "파리", "아이슬란드", "일본"],
+    answer: 3,
+    note: "언젠가 같이 일본 가서 맛있는 거 잔뜩 먹자!",
   },
   12: {
     type: "coupon",
@@ -136,10 +149,12 @@ export const GIFTS: Record<number, Gift> = {
     body: "“네가 오후 네 시에 온다면, 나는 세 시부터 행복해지기 시작할 거야.”\n— 생텍쥐페리, 『어린 왕자』\n\n요즘 만나기로 한 날마다 이 말이 무슨 뜻인지 알 것 같아.",
   },
   20: {
-    type: "coupon",
-    title: "영화 고르기",
-    description: "보고 싶은 영화 하나. 무서운 걸 골라도 참고 봅니다. (아마도)",
-    validUntil: "2027-12-25",
+    type: "quiz",
+    title: "카스 퀴즈 ③",
+    question: "카스가 선희랑 꼭 같이 먹어 보고 싶은 음식은?",
+    choices: ["오마카세", "간장게장", "마라탕", "랍스터"],
+    answer: 1,
+    note: "밥도둑 간장게장, 같이 먹으러 가자!",
   },
   21: {
     type: "letter",

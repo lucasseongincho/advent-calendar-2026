@@ -7,6 +7,7 @@ import Letter from "@/components/gifts/Letter";
 import Photo from "@/components/gifts/Photo";
 import Music from "@/components/gifts/Music";
 import Coupon from "@/components/gifts/Coupon";
+import Quiz from "@/components/gifts/Quiz";
 
 const TRANSITION_MS = 220;
 
@@ -15,6 +16,7 @@ const TYPE_LABELS: Record<Gift["type"], string> = {
   photo: "사진",
   music: "음악",
   coupon: "쿠폰",
+  quiz: "퀴즈",
 };
 
 const FOCUSABLE =
@@ -134,6 +136,7 @@ export default function GiftModal({ day, gift, couponUsed, onUseCoupon, onClose 
           {gift.type === "photo" && <Photo gift={gift} />}
           {gift.type === "music" && <Music gift={gift} />}
           {gift.type === "coupon" && <Coupon gift={gift} used={couponUsed} onUse={onUseCoupon} />}
+          {gift.type === "quiz" && <Quiz day={day} gift={gift} />}
 
           {link?.url && (
             <a
