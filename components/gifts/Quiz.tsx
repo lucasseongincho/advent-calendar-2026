@@ -61,7 +61,7 @@ export default function Quiz({ day, gift }: { day: number; gift: QuizGift }) {
       {answered && (
         <div role="status" className="mt-5 rounded-lg border border-cream-dark bg-cream-dark/40 px-4 py-3">
           <p className={`font-display text-lg font-bold ${correct ? "text-pine" : "text-berry"}`}>
-            {correct ? "정답! 역시 선희 🎉" : `아쉽다! 정답은 "${gift.choices[gift.answer]}"`}
+            {correct ? "정답!" : `땡! 정답은 ${gift.choices[gift.answer]}`}
           </p>
           {gift.note && <p className="mt-1.5 font-serif leading-relaxed text-ink">{gift.note}</p>}
         </div>
