@@ -42,17 +42,17 @@ const gowunDodum = Gowun_Dodum({
 // the Open Graph title and description below.
 export const metadata: Metadata = {
   title: "Sunnie's Christmas Countdown",
-  description: "크리스마스까지 하루에 하나씩 열어보세요!!",
+  description: "이걸 보고있다면 나한테 많이 좋아하고 많이 보고싶다고 얘기해줘. 부끄럽게 하면 안됨!",
   openGraph: {
     title: "선희 잼컨",
-    description: "크리스마스까지 하루에 하나씩 열어보세요!!",
+    description: "이걸 보고있다면 나한테 많이 좋아하고 많이 보고싶다고 얘기해줘. 부끄럽게 하면 안됨!",
     type: "website",
     locale: "ko_KR",
   },
   twitter: {
     card: "summary",
     title: "선희 잼컨",
-    description: "크리스마스까지 하루에 하나씩 열어보세요!!",
+    description: "이걸 보고있다면 나한테 많이 좋아하고 많이 보고싶다고 얘기해줘. 부끄럽게 하면 안됨!",
   },
 };
 
