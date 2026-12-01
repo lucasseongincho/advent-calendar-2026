@@ -15,7 +15,7 @@ export default function Home() {
           </p>
           <h1 className="font-display text-4xl font-bold text-cream sm:text-5xl">{"Sunnie's Christmas Countdown"}</h1>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-cream/75 sm:text-base">
-            그것은 멋져! - 이선희
+            선희야! 이거 보고 12월 한달동안이라도 하루시작할때 행복하게 시작했으면 좋겠어.
           </p>
         </header>
 
